@@ -1,5 +1,7 @@
 # 📄 Chat com PDF
 
+![Chat com PDF: o PDF é lido, a busca marca o trecho certo e a resposta vem com a página citada](docs/banner.gif)
+
 Envie um PDF e faça perguntas sobre ele. A resposta vem do Claude, baseada só no que está no documento, e cita a página de onde cada informação saiu.
 
 É um projeto de **RAG** (Retrieval-Augmented Generation, ou geração aumentada por busca): em vez de mandar o documento inteiro para o modelo, o programa primeiro busca os trechos que importam e só eles vão junto com a pergunta.
@@ -74,3 +76,5 @@ Os testes cobrem a normalização do texto (acentos e maiúsculas), a ordem dos 
 ## Tecnologias
 
 Python · Claude API (Anthropic) · Streamlit · pypdf · pytest
+
+O banner foi desenhado no Adobe Illustrator e animado em Python (Pillow) a partir das camadas exportadas.
