@@ -1,0 +1,134 @@
+/* Identidade do Chat com PDF: a mesma do banner.
+   Azul-marinho de fundo, amarelo de marca-texto como assinatura, lilás para a voz do usuário. */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=JetBrains+Mono:wght@500;700&display=swap");
+
+:root {
+  --navy: #0B1830;
+  --navy-2: #111F3B;
+  --bolha: #16264A;
+  --borda: #24365F;
+  --texto: #E6ECF8;
+  --apoio: #9FAECD;
+  --lilas: #B9A8FF;
+  --amarelo: #FFD21F;
+  --papel: #F4F6FB;
+  --tinta: #1B2540;
+}
+
+/* A fonte vale para tudo, menos os ícones do Streamlit (que são uma fonte de ícones) */
+html, body, [class*="st-"]:not([data-testid="stIconMaterial"]), .stMarkdown, .stChatInput textarea, button {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif !important;
+}
+code, .mono { font-family: "JetBrains Mono", ui-monospace, monospace !important; }
+
+/* Fundo com profundidade: o círculo do banner como brilho, mais uma grade de pontos discreta */
+[data-testid="stAppViewContainer"] {
+  background:
+    radial-gradient(900px 600px at 85% -10%, rgba(42, 91, 215, .22), transparent 60%),
+    radial-gradient(700px 500px at -10% 110%, rgba(185, 168, 255, .10), transparent 60%),
+    radial-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--navy);
+}
+[data-testid="stHeader"] { background: transparent; }
+.block-container { max-width: 860px; padding-top: 2.5rem; }
+
+/* ---------- Cabeçalho ---------- */
+.hero { margin: 0 0 1.75rem; animation: sobe .6s ease-out both; }
+.hero .sobre {
+  font-size: .78rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--lilas);
+}
+.hero h1 {
+  font-size: clamp(2.6rem, 6vw, 3.6rem); font-weight: 800; line-height: 1; letter-spacing: -.02em;
+  margin: .5rem 0 .75rem; padding: 0; color: #fff;
+}
+.hero h1 .grifo {
+  color: var(--navy); padding: 0 .18em; border-radius: .12em;
+  background: linear-gradient(transparent 8%, var(--amarelo) 8%, var(--amarelo) 92%, transparent 92%);
+}
+.hero p { color: var(--apoio); font-size: 1.05rem; margin: 0; }
+
+/* ---------- Passos (estado vazio) ---------- */
+.passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: .5rem 0 1.5rem; }
+.passo {
+  background: rgba(17, 31, 59, .75); border: 1px solid var(--borda); border-radius: 16px; padding: 20px;
+  animation: sobe .6s ease-out both;
+}
+.passo:nth-child(2) { animation-delay: .08s; }
+.passo:nth-child(3) { animation-delay: .16s; }
+.passo .n { font-family: "JetBrains Mono", monospace; color: var(--amarelo); font-weight: 700; font-size: .85rem; }
+.passo h4 { margin: .5rem 0 .25rem; font-size: 1.05rem; font-weight: 800; color: #fff; padding: 0; }
+.passo p { margin: 0; color: var(--apoio); font-size: .9rem; line-height: 1.45; }
+@media (max-width: 720px) { .passos { grid-template-columns: 1fr; } }
+
+/* ---------- Cartão do documento ---------- */
+.docbar {
+  display: flex; align-items: center; gap: 14px; padding: 14px 18px; margin-bottom: 1rem;
+  background: rgba(17, 31, 59, .8); border: 1px solid var(--borda); border-radius: 16px;
+}
+.docbar .selo {
+  background: #FF3B3B; color: #fff; font-weight: 800; font-size: .72rem; letter-spacing: .08em;
+  padding: 6px 9px; border-radius: 7px;
+}
+.docbar .nome { font-weight: 600; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+.docbar .dado { font-family: "JetBrains Mono", monospace; font-size: .8rem; color: var(--apoio); white-space: nowrap; }
+.docbar .dado b { color: var(--amarelo); font-weight: 700; }
+.dica { color: var(--apoio); font-size: .85rem; margin: .25rem 0 .5rem; }
+
+/* ---------- Conversa ---------- */
+[data-testid="stChatMessage"] {
+  background: transparent; padding: .25rem 0; animation: sobe .35s ease-out both;
+}
+[data-testid="stChatMessageContent"] { color: var(--texto); }
+.pergunta {
+  display: inline-block; background: var(--lilas); color: var(--navy); font-weight: 600;
+  padding: 10px 16px; border-radius: 16px 16px 16px 4px;
+}
+.resposta {
+  background: var(--bolha); border: 1px solid var(--borda); border-radius: 4px 16px 16px 16px;
+  padding: 14px 18px; line-height: 1.6;
+}
+.resposta.aviso { border-color: #8A6A1A; background: rgba(255, 210, 31, .08); }
+.cita {
+  display: inline-block; font-family: "JetBrains Mono", monospace; font-size: .78em; font-weight: 700;
+  color: var(--navy); background: var(--amarelo); padding: 1px 8px; border-radius: 999px; margin: 0 2px;
+  vertical-align: 1px;
+}
+.meta { font-family: "JetBrains Mono", monospace; font-size: .72rem; color: var(--apoio); margin-top: 6px; }
+
+/* ---------- Fontes (trechos usados), como folhas de papel ---------- */
+[data-testid="stExpander"] details { border: 1px solid var(--borda); border-radius: 14px; background: rgba(11, 24, 48, .6); }
+.fonte {
+  background: var(--papel); color: var(--tinta); border-radius: 12px; padding: 14px 16px; margin: 0 0 12px;
+  font-size: .9rem; line-height: 1.55; position: relative;
+}
+.fonte .topo { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.fonte .pag {
+  font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: .75rem;
+  background: var(--tinta); color: var(--amarelo); padding: 2px 8px; border-radius: 6px;
+}
+.fonte .barra { flex: 1; height: 6px; background: #DCE2EE; border-radius: 999px; overflow: hidden; }
+.fonte .barra i { display: block; height: 100%; background: linear-gradient(90deg, #FFB800, var(--amarelo)); border-radius: 999px; }
+.fonte .rel { font-family: "JetBrains Mono", monospace; font-size: .7rem; color: #5B6785; }
+.fonte mark { background: linear-gradient(transparent 15%, rgba(255, 210, 31, .85) 15%, rgba(255, 210, 31, .85) 90%, transparent 90%); color: inherit; padding: 0 2px; }
+
+/* ---------- Barra lateral ---------- */
+[data-testid="stSidebar"] { background: rgba(8, 18, 37, .92); border-right: 1px solid var(--borda); }
+.marca { display: flex; align-items: center; gap: 10px; margin: .25rem 0 1.25rem; }
+.marca .icone {
+  width: 34px; height: 34px; border-radius: 9px; background: var(--amarelo); color: var(--navy);
+  display: grid; place-items: center; font-weight: 800; font-size: .8rem;
+}
+.marca b { color: #fff; font-size: 1.05rem; }
+.rodape { color: var(--apoio); font-size: .78rem; line-height: 1.6; margin-top: 1.5rem; }
+.rodape a { color: var(--lilas); }
+
+/* Botões: perguntas prontas como "chips" */
+.stButton > button {
+  border-radius: 999px; border: 1px solid var(--borda); background: rgba(17, 31, 59, .9); color: var(--texto);
+  font-weight: 500; transition: border-color .15s, transform .15s;
+}
+.stButton > button:hover { border-color: var(--amarelo); color: #fff; transform: translateY(-1px); }
+.stButton > button[kind="primary"] { background: var(--amarelo); color: var(--navy); border: none; font-weight: 700; }
+
+@keyframes sobe { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

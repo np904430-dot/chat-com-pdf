@@ -23,8 +23,17 @@ Pergunta ──► BM25 acha os 4 trechos mais relevantes
 | `chat_com_pdf/pdf.py` | Lê o PDF e avisa quando ele não tem texto (por exemplo, uma digitalização) |
 | `chat_com_pdf/busca.py` | Normaliza o texto (minúsculas, sem acento, sem palavras comuns), divide em trechos e implementa o BM25 |
 | `chat_com_pdf/resposta.py` | Monta o prompt e chama a API do Claude, tratando erros e recusas |
-| `app.py` | Interface em Streamlit |
+| `chat_com_pdf/interface.py` | Formata a tela: etiquetas de página nas respostas e palavras da pergunta grifadas nas fontes |
+| `chat_com_pdf/exemplo.py` | Gera o PDF de exemplo da demonstração (e dos testes) |
+| `app.py` + `estilo.css` | Interface em Streamlit, com a identidade visual do banner |
 | `tests/` | Testes com pytest, que rodam sem chamar a API |
+
+### Na tela
+
+- **"Testar com um PDF de exemplo":** dá para experimentar sem ter um PDF à mão, com perguntas prontas.
+- **Página citada em destaque:** cada "(p. 3)" da resposta vira uma etiqueta amarela.
+- **Fontes conferíveis:** embaixo da resposta, os trechos usados aparecem como folhas, com a página, uma barra de relevância e as palavras da pergunta grifadas.
+- **Tempo de resposta e modelo** aparecem embaixo de cada resposta, e a conversa guarda as fontes de cada pergunta.
 
 ### Decisões e limites
 
@@ -64,7 +73,7 @@ O modelo padrão é o `claude-opus-5-5`. Dá para trocar com as variáveis `CLAU
 pytest
 ```
 
-Os testes cobrem a normalização do texto (acentos e maiúsculas), a ordem dos resultados do BM25, a divisão em trechos com sobreposição, a leitura de PDFs (inclusive sem texto e arquivo inválido) e a montagem da resposta com um cliente falso. Nenhum teste gasta crédito da API.
+São 21 testes. Eles cobrem a normalização do texto (acentos e maiúsculas), a ordem dos resultados do BM25, a divisão em trechos com sobreposição, a leitura de PDFs (inclusive sem texto e arquivo inválido), a montagem da resposta com um cliente falso e a formatação da tela, incluindo o escape de HTML vindo do PDF ou do modelo. Nenhum teste gasta crédito da API.
 
 ## Próximos passos
 
