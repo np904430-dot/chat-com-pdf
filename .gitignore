@@ -1,0 +1,14 @@
+# credenciais: nunca vão para o GitHub
+.env
+
+# ambiente e cache do Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# PDFs de teste ficam só na sua máquina
+*.pdf
+
+# Streamlit
+.streamlit/secrets.toml

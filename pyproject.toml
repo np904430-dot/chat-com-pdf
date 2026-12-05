@@ -1,0 +1,9 @@
+[project]
+name = "chat-com-pdf"
+version = "0.1.0"
+description = "Converse com um PDF: busca BM25 + Claude, com a página de cada resposta."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

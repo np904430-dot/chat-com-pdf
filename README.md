@@ -1,0 +1,76 @@
+# 📄 Chat com PDF
+
+Envie um PDF e faça perguntas sobre ele. A resposta vem do Claude, baseada só no que está no documento, e cita a página de onde cada informação saiu.
+
+É um projeto de **RAG** (Retrieval-Augmented Generation, ou geração aumentada por busca): em vez de mandar o documento inteiro para o modelo, o programa primeiro busca os trechos que importam e só eles vão junto com a pergunta.
+
+## Como funciona
+
+```
+PDF ──► extrai o texto de cada página (pypdf)
+     ──► corta em trechos de 180 palavras, com 40 de sobreposição
+     ──► monta um índice de busca BM25
+
+Pergunta ──► BM25 acha os 4 trechos mais relevantes
+          ──► Claude responde usando só esses trechos e cita as páginas
+          ──► a tela mostra a resposta e os trechos usados
+```
+
+| Arquivo | O que faz |
+|---|---|
+| `chat_com_pdf/pdf.py` | Lê o PDF e avisa quando ele não tem texto (por exemplo, uma digitalização) |
+| `chat_com_pdf/busca.py` | Normaliza o texto (minúsculas, sem acento, sem palavras comuns), divide em trechos e implementa o BM25 |
+| `chat_com_pdf/resposta.py` | Monta o prompt e chama a API do Claude, tratando erros e recusas |
+| `app.py` | Interface em Streamlit |
+| `tests/` | Testes com pytest, que rodam sem chamar a API |
+
+### Decisões e limites
+
+- **A busca é lexical, não semântica.** O BM25 compara palavras, então "salário" não encontra um trecho que só diz "remuneração". O BM25 é implementado no próprio projeto, sem biblioteca, para o algoritmo ficar visível; o próximo passo natural é trocar por embeddings.
+- **O texto do PDF é tratado como dado.** Os trechos vão dentro de tags e com os caracteres especiais escapados, e o prompt de sistema diz que eles não são instruções. Isso reduz o risco de um PDF tentar dar ordens ao modelo.
+- **A resposta só usa os trechos encontrados.** Se a informação não estiver neles, o modelo é instruído a dizer que não encontrou, em vez de inventar.
+- **Os trechos aparecem na tela** junto com a relevância de cada um, para dar para conferir de onde veio a resposta.
+
+## Como rodar
+
+Precisa de Python 3.10 ou mais novo.
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate        # Windows (no Linux/macOS: source .venv/bin/activate)
+pip install -r requirements.txt
+```
+
+Configure o acesso à API do Claude de um destes jeitos:
+
+- entre com `ant auth login`, se tiver a [CLI da Anthropic](https://github.com/anthropics/anthropic-cli/releases) instalada;
+- ou copie `.env.example` para `.env` e preencha `ANTHROPIC_API_KEY` (a chave é criada no [Claude Console](https://platform.claude.com/settings/keys)).
+
+O uso da API é cobrado na conta do Console, que é separada da assinatura do Claude.
+
+Depois:
+
+```bash
+streamlit run app.py
+```
+
+O modelo padrão é o `claude-opus-5-5`. Dá para trocar com as variáveis `CLAUDE_MODEL` e `CLAUDE_EFFORT` no `.env`.
+
+## Testes
+
+```bash
+pytest
+```
+
+Os testes cobrem a normalização do texto (acentos e maiúsculas), a ordem dos resultados do BM25, a divisão em trechos com sobreposição, a leitura de PDFs (inclusive sem texto e arquivo inválido) e a montagem da resposta com um cliente falso. Nenhum teste gasta crédito da API.
+
+## Próximos passos
+
+- [ ] Busca semântica com embeddings, comparando com o BM25
+- [ ] Vários PDFs ao mesmo tempo
+- [ ] Resposta em streaming, aparecendo enquanto é gerada
+- [ ] Conversa com memória das perguntas anteriores
+
+## Tecnologias
+
+Python · Claude API (Anthropic) · Streamlit · pypdf · pytest
