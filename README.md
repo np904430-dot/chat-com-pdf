@@ -6,6 +6,12 @@ Envie um PDF e faça perguntas sobre ele. A resposta vem do Claude, baseada só 
 
 É um projeto de **RAG** (Retrieval-Augmented Generation, ou geração aumentada por busca): em vez de mandar o documento inteiro para o modelo, o programa primeiro busca os trechos que importam e só eles vão junto com a pergunta.
 
+## Veja funcionando
+
+![Demonstração: o PDF de exemplo é aberto, a pergunta sobre a bolsa é respondida com a página 3 citada, a fonte aparece com a palavra grifada e uma segunda pergunta é respondida com a página 4](docs/demo.gif)
+
+*Gravação real do app, com respostas reais do Claude.*
+
 ## Como funciona
 
 ```
@@ -25,6 +31,8 @@ Pergunta ──► BM25 acha os 4 trechos mais relevantes
 | `chat_com_pdf/resposta.py` | Monta o prompt e chama a API do Claude, tratando erros e recusas |
 | `chat_com_pdf/interface.py` | Formata a tela: etiquetas de página nas respostas e palavras da pergunta grifadas nas fontes |
 | `chat_com_pdf/exemplo.py` | Gera o PDF de exemplo da demonstração (e dos testes) |
+| `chat_com_pdf/limites.py` | Limites de uso do app público: perguntas por visita e por dia, tamanho do PDF e da pergunta |
+| `scripts/gravar_demo.py` | Grava a demonstração num navegador invisível (Playwright) |
 | `app.py` + `estilo.css` | Interface em Streamlit, com a identidade visual do banner |
 | `tests/` | Testes com pytest, que rodam sem chamar a API |
 
@@ -41,6 +49,7 @@ Pergunta ──► BM25 acha os 4 trechos mais relevantes
 - **O texto do PDF é tratado como dado.** Os trechos vão dentro de tags e com os caracteres especiais escapados, e o prompt de sistema diz que eles não são instruções. Isso reduz o risco de um PDF tentar dar ordens ao modelo.
 - **A resposta só usa os trechos encontrados.** Se a informação não estiver neles, o modelo é instruído a dizer que não encontrou, em vez de inventar.
 - **Os trechos aparecem na tela** junto com a relevância de cada um, para dar para conferir de onde veio a resposta.
+- **O app público tem limites de custo.** Cada visita pode fazer até 8 perguntas, o servidor aceita até 100 por dia, o PDF vai até 5 MB / 50 páginas e cada resposta tem teto de 1.500 tokens. O contador diário fica na memória e zera se o app reiniciar, então o limite de gasto de verdade fica na chave da API, configurado no Claude Console.
 
 ## Como rodar
 
@@ -65,15 +74,20 @@ Depois:
 streamlit run app.py
 ```
 
-O modelo padrão é o `claude-opus-5-5`. Dá para trocar com as variáveis `CLAUDE_MODEL` e `CLAUDE_EFFORT` no `.env`.
+O modelo padrão é o `claude-opus-5-5`, com esforço `medium`. Os limites e o teto de tokens também se ajustam no `.env` (veja o `.env.example`).
+
+### Publicar no Streamlit Community Cloud
+
+Em share.streamlit.io: **Create app** → este repositório, branch `main`, arquivo `app.py`. Em **Advanced settings → Secrets**, cole `ANTHROPIC_API_KEY = "..."` (e, se quiser, os limites no mesmo formato). Use uma chave só para o app publicado, com limite de gasto no Console.
 
 ## Testes
 
 ```bash
+pip install -r requirements-dev.txt
 pytest
 ```
 
-São 21 testes. Eles cobrem a normalização do texto (acentos e maiúsculas), a ordem dos resultados do BM25, a divisão em trechos com sobreposição, a leitura de PDFs (inclusive sem texto e arquivo inválido), a montagem da resposta com um cliente falso e a formatação da tela, incluindo o escape de HTML vindo do PDF ou do modelo. Nenhum teste gasta crédito da API.
+São 26 testes. Eles cobrem a normalização do texto (acentos e maiúsculas), a ordem dos resultados do BM25, a divisão em trechos com sobreposição, a leitura de PDFs (inclusive sem texto e arquivo inválido), a montagem da resposta com um cliente falso, a formatação da tela (incluindo o escape de HTML vindo do PDF ou do modelo), os limites de uso e a própria tela rodando no `AppTest` do Streamlit. Nenhum teste gasta crédito da API.
 
 ## Próximos passos
 

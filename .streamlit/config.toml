@@ -5,6 +5,10 @@ backgroundColor = "#0B1830"
 secondaryBackgroundColor = "#111F3B"
 textColor = "#E6ECF8"
 
+[server]
+# Tamanho máximo do upload, em MB (o app confere de novo com MAX_MB)
+maxUploadSize = 5
+
 [client]
 toolbarMode = "minimal"
 

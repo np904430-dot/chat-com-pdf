@@ -1,0 +1,4 @@
+# Só para desenvolver: testes e gravação da demonstração. O app publicado usa o requirements.txt.
+-r requirements.txt
+pytest>=9.2,<10
+playwright>=1.50,<2
